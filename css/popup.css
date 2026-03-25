@@ -1,0 +1,167 @@
+/* =============================================================== Popup ======================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&family=Pixelify+Sans:wght@400..700&family=Press+Start+2P&display=swap');
+
+/* Fond sombre derrière la modale */
+.modal_overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeInOverlay 0.2s ease forwards;
+}
+
+@keyframes fadeInOverlay {
+    to { opacity: 1; }
+}
+
+/* Boîte principale de la modale — style neutre par défaut */
+.modal_box {
+    background: linear-gradient(145deg, #0d0d0d, #1a1a1a);
+    border: 3px solid #ffffff25;
+    border-radius: 12px;
+    padding: 0;
+    max-width: 480px;
+    width: 90%;
+    font-family: "Pixelify Sans", sans-serif;
+    box-shadow: 8px 8px 0px #ffffff15, 0 0 40px rgba(255, 255, 255, 0.04);
+    transform: translateY(30px) scale(0.95);
+    animation: slideInModal 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    overflow: hidden;
+}
+
+@keyframes slideInModal {
+    to { transform: translateY(0) scale(1); }
+}
+
+/* Bordure et ombre selon le type */
+.modal_box_error   { border-color: #e74c3c; box-shadow: 8px 8px 0px #c0392b, 0 0 40px rgba(231, 76, 60, 0.25); }
+.modal_box_success { border-color: #FFD43B; box-shadow: 8px 8px 0px #a98d24, 0 0 40px rgba(255, 212, 59, 0.2); }
+.modal_box_chapter { border-color: #2ecc71; box-shadow: 8px 8px 0px #1b7e43, 0 0 40px rgba(46, 204, 113, 0.2); }
+.modal_box_cyan    { border-color: #00d4ff; box-shadow: 8px 8px 0px #027288, 0 0 40px rgba(0, 212, 255, 0.2); }
+.modal_box_info    { border-color: #ffffff25; box-shadow: 8px 8px 0px #ffffff15, 0 0 40px rgba(255, 255, 255, 0.04); }
+
+/* Header coloré selon le type */
+.modal_header {
+    padding: 14px 20px;
+    font-family: "Press Start 2P";
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.modal_header.success { background: #FFD43B; color: #010b17; }
+.modal_header.error   { background: #e74c3c; color: #fff; }
+.modal_header.info    { background: #2a2a2a; color: #aaa; }
+.modal_header.chapter { background: #2ecc71; color: #010b17; }
+.modal_header.cyan    { background: #00d4ff; color: #010b17; }
+
+/* Icône pixel dans le header */
+.modal_icon {
+    font-size: 1rem;
+    line-height: 1;
+}
+
+/* Corps de la modale */
+.modal_body {
+    padding: 25px 25px 20px;
+}
+
+.modal_body p {
+    font-family: "Mulish", sans-serif;
+    font-size: 1rem;
+    color: #d1d1d1;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Mise en valeur des mots clés */
+.modal_body strong {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 1px 5px;
+    border-radius: 3px;
+}
+
+/* Ligne de séparation */
+.modal_sep {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.08);
+    margin: 0 25px;
+}
+
+/* Pied de la modale : boutons */
+.modal_footer {
+    padding: 18px 25px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* Base du bouton */
+.modal_btn {
+    padding: 10px 22px;
+    font-family: "Press Start 2P";
+    font-size: 0.65rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.1s;
+    border-radius: 2px;
+}
+
+/* Bouton erreur — rouge */
+.modal_btn.primary {
+    background: #e74c3c;
+    color: #fff;
+    box-shadow: 4px 4px 0px #c0392b;
+}
+.modal_btn.primary:hover  { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #c0392b; }
+.modal_btn.primary:active { transform: translate(4px, 4px); box-shadow: 0px 0px 0px #c0392b; }
+
+/* Bouton succès — jaune */
+.modal_btn.success_btn {
+    background: #FFD43B;
+    color: #010b17;
+    box-shadow: 4px 4px 0px #a98d24;
+}
+.modal_btn.success_btn:hover  { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #a98d24; }
+.modal_btn.success_btn:active { transform: translate(4px, 4px); box-shadow: 0px 0px 0px #a98d24; }
+
+/* Bouton chapitre — vert */
+.modal_btn.chapter_btn {
+    background: #2ecc71;
+    color: #010b17;
+    box-shadow: 4px 4px 0px #1b7e43;
+}
+.modal_btn.chapter_btn:hover  { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #1b7e43; }
+.modal_btn.chapter_btn:active { transform: translate(4px, 4px); box-shadow: 0px 0px 0px #1b7e43; }
+
+/* Bouton cyan — pages connexion */
+.modal_btn.cyan_btn {
+    background: #00ccff;
+    color: #024552;
+    border: none;
+    box-shadow: 0 6px 0 #027288;
+}
+.modal_btn.cyan_btn:hover  { transform: translateY(4px); box-shadow: 0 2px 0 #027288; }
+.modal_btn.cyan_btn:active { transform: translateY(6px); box-shadow: none; }
+
+/* Texte animé dans la modale chapitre */
+.modal_scan {
+    font-family: "Press Start 2P";
+    font-size: 0.5rem;
+    color: #aaa;
+    margin-top: 12px;
+    letter-spacing: 2px;
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}

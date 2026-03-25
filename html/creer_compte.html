@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../css/creer_compte.css" />
+    <link rel="stylesheet" href="/css/popup.css" />
+    <title>Création de compte</title>
+  </head>
+  <body>
+    <form action="/html/choisir_langage.html">
+      <h1 id="animation">Sauvegarder votre progression !</h1>
+      <h2>Créez un compte gratuitement</h2>
+      <div class="input-group">
+        <input type="text" id="email" class="input_place" placeholder="Email" />
+
+        <!-- Champ mot de passe avec l'oeil pour voir/cacher -->
+        <div class="input_password_groupe">
+          <input
+            type="password"
+            id="password"
+            class="input_place input_place_password"
+            placeholder="Mot de passe"
+          />
+          <!-- bouton oeil : change entre voir et cacher le mot de passe -->
+          <button
+            type="button"
+            class="btn_oeil"
+            id="btn_oeil_creer"
+            onclick="toggle_password('password', 'btn_oeil_creer')"
+            title="Voir le mot de passe"
+          >
+            <!-- oeil ouvert par défaut -->
+            <svg
+              class="icone_oeil"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <button id="bouton" type="button" onclick="creer_compte()">
+        Inscrivez-vous
+      </button>
+      <div class="connexion">
+        <p>Vous avez déjà un compte ?</p>
+        <a href="../html/connexion.html">Se connecter</a>
+      </div>
+      <script src="/javascript/modal.js"></script>
+      <script src="/javascript/compte.js"></script>
+      <script>
+        // ====== Animation du titre lettre par lettre ======
+        const titre = document.querySelector("h1");
+        const text = titre.innerText;
+        titre.innerText = ""; /* rendre le titre invisible */
+
+        let index = 0;
+        function animation() {
+          if (index < text.length) {
+            titre.innerHTML += text.charAt(index); // ajoute une lettre
+            index++; // passe a la lettre suivante
+            setTimeout(animation, 150);
+          }
+        }
+        animation(); // lance l'animation dès le chargement de la page
+      </script>
+    </form>
+  </body>
+</html>

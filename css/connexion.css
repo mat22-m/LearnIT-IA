@@ -1,0 +1,271 @@
+@import url('https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&family=Pixelify+Sans:wght@400..700&family=Press+Start+2P&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    text-decoration: none;
+    list-style: none;
+    font-family: "Mulish";
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden; /* empecher que on puisse bouger le site */
+}
+
+body {
+    height: 100vh;
+    width: 100%;
+    background-image: url(../asset/background/fond_connexion.png);
+    background-size: cover;
+    background-position: center;
+    cursor: url(../asset/cursors/dark/pointer.png), auto; /* changer la curseur */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+a {
+    cursor: url(../asset/cursors/dark/click.png), pointer; /* changer la curseur */
+}
+
+form {
+    text-align: center;
+    background: #010b17b3;
+    padding: 50px;
+    border: 4px solid #00d4ff;
+    box-shadow: 0 0 20px #00d4ff80; /* effet néon */
+    backdrop-filter: blur(3px); /* flou arriere plan */
+    width: 100%;
+    max-width: 600px;
+    animation: floatForm 5s ease-in-out infinite;
+}
+
+@keyframes floatForm {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+h1 {
+    font-family: "Press Start 2P";
+    font-size: 1.8rem;
+    color: #00d4ff;
+    text-shadow: 3px 3px 0px #024552;
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+h2 {
+    font-family: "Pixelify Sans";
+    color: #fff;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+.input_place {
+    display: block; /* le force a prendre toute la place */
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    background: #010b17;
+    border: 2px solid #027288;
+    color: #fff;
+    font-family: "Pixelify Sans";
+    font-size: 1.1rem;
+    box-sizing: border-box; /* empeche le padding de dépacher */
+}
+
+.input_place:focus { /* la bordure s'illumine */ 
+    outline: none;
+    border-color: #00d4ff;
+    box-shadow: 0 0 10px #00d4ff;
+}
+
+/* ------------------------------------------------------- Groupe mot de passe avec oeil ------------------------------------------------------ */
+
+/* conteneur qui englobe l'input password et le bouton oeil */
+.input_password_groupe {
+    position: relative;
+    width: 100%;
+}
+
+/* l'input password dans le groupe prend toute la largeur */
+.input_place_password {
+    padding-right: 55px; /* espace pour que le texte ne passe pas sous le bouton oeil */
+    margin: 0; /* le groupe s'occupe de l'espacement */
+}
+
+/* le bouton oeil positionné dans l'input */
+.btn_oeil {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: 50px;
+    background: transparent;
+    border: none;
+    border-left: 2px solid #027288; /* séparation visuelle */
+    cursor: url(../asset/cursors/dark/click.png), pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease;
+}
+
+.btn_oeil:hover {
+    background: rgba(0, 212, 255, 0.1); /* légère lueur au survol */
+}
+
+/* l'icone svg de l'oeil */
+.icone_oeil {
+    width: 20px;
+    height: 20px;
+    color: #027288;
+    transition: color 0.2s ease;
+}
+
+/* quand le mot de passe est visible l'oeil change de couleur */
+.btn_oeil.actif .icone_oeil {
+    color: #00d4ff;
+}
+
+/* petit espace entre l'input email et le groupe password */
+.input_password_groupe {
+    margin: 10px 0;
+}
+
+/* ------------------------------------------------------- Fin groupe oeil ------------------------------------------------------ */
+
+#bouton {
+    display: inline-block; /* prend pas toute la longueur et permet de gerer la largeur / hauteur */
+    font-family: "Press Start 2P";
+    font-size: 1rem;
+    background-color: #00ccff;
+    color: #024552;
+    padding: 15px 30px;
+    margin: 20px 0;
+    border: 4px solid #13638b;
+    box-shadow: 
+        0 6px 0 #027288,
+        0 8px 10px rgba(0, 0, 0, 0.4);
+    position: relative;
+    top: 0;
+}
+
+#bouton:hover { /* le bouton descend un peu */
+    background-color: #00aeff;
+    top: 4px;
+    box-shadow: 
+        0 2px 0 #13638b,
+        0 4px 6px rgba(0, 0, 0, 0.4);
+}
+
+#bouton:active { /* Encore plus bas */
+    top: 6px;
+    box-shadow: 
+        0 0px 0 #13578b,
+        0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.connexion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px; /* espace entre les deux */
+    margin-top: 20px;
+    font-size: 1rem;
+}
+
+.connexion p {
+    font-family: "Pixelify Sans";
+    color: #fff;
+}
+
+.connexion a {
+    font-family: "Pixelify Sans";
+    color: #00d4ff;
+    font-weight: bold;
+    text-decoration: underline; /* voir que c'est un lien */
+}
+
+.connexion a:hover {
+    color: #fff; /* le lien devient blanc quand on passe la souris dessus */
+}
+
+/* --- IPAD DEBOUT (PORTRAIT) --- */
+@media (max-width: 1024px) and (orientation: portrait) {
+    body {
+        background-image: linear-gradient(180deg, #010b17 0%, #024552 100%);
+    }
+
+    form {
+        width: 85%;
+        max-width: 500px;
+        padding: 40px 30px;
+        animation: none; /* Plus stable pour la saisie */
+    }
+
+    h1 {
+        font-size: 1.3rem;
+    }
+}
+
+/* --- IPAD COUCHÉ (LANDSCAPE) --- */
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
+    body {
+        background-image: url(../asset/background/fond_connexion.png);
+        background-size: cover;
+    }
+
+    form {
+        max-width: 550px;
+        transform: scale(0.9); /* On réduit légèrement la taille globale pour que ça rentre en hauteur */
+    }
+}
+
+/* --- TÉLÉPHONE (Smartphone) --- */
+@media (max-width: 767px) {
+    body {
+        /* Fond uni/dégradé comme demandé pour la page d'accueil */
+        background-image: linear-gradient(180deg, #010b17 0%, #024552 100%);
+        background-size: cover;
+        overflow-y: auto; /* Permet de scroller si le clavier du tel cache tout */
+    }
+
+    form {
+        width: 90%; /* Presque toute la largeur */
+        padding: 30px 20px;
+        border: 2px solid #00d4ff; /* Bordure plus fine sur mobile */
+        animation: none; /* On stoppe l'animation de flottement pour éviter le mal de mer sur petit écran */
+        box-shadow: 0 0 15px #00d4ff40;
+    }
+
+    h1 {
+        font-size: 1rem; /* Indispensable : le titre est long, il doit être petit */
+        margin-bottom: 25px;
+        line-height: 1.4;
+    }
+
+    h2 {
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+    }
+
+    .input_place {
+        padding: 12px;
+        font-size: 1rem;
+    }
+
+    #bouton {
+        font-size: 0.8rem; /* On réduit la police pixel art du bouton */
+        padding: 12px 20px;
+        width: 100%; /* Le bouton prend toute la largeur sur mobile, c'est plus facile à cliquer */
+    }
+
+    .connexion {
+        flex-direction: column; /* Texte et lien l'un sous l'autre */
+        gap: 5px;
+        font-size: 0.9rem;
+    }
+}

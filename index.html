@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>LearnIT - Se connecter</title>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="#" class="logo">LearnIT</a>
+      <div class="nav_list">
+        <li>
+          <a
+            href="#"
+            class="a_propos"
+            data-tooltip="Je m'appelle Matteo Magli en première spé NSI et voici mon projet"
+          >
+            À propos
+          </a>
+        </li>
+      </div>
+      <div class="bouton">
+        <a href="/html/connexion.html">Se connecter</a>
+      </div>
+    </nav>
+    <header></header>
+    <div class="start">
+      <h1>Prêt à commencer l’aventure</h1>
+      <p>
+        La façon la plus amusante et la plus conviviale pour les débutants
+        d'apprendre à coder.
+      </p>
+      <a href="html/creer_compte.html">Commencer</a>
+    </div>
+    <div id="cinematique">
+      <div id="cinematique-text"></div>
+    </div>
+    <script>
+      // On sélectionne le bouton "Commencer" (le lien dans .start)
+      const startBtn = document.querySelector(".start a");
+      const overlay = document.getElementById("cinematique");
+      const textContainer = document.getElementById("cinematique-text");
+
+      const message =
+        "> Initialisation du système...\n> Chargement de l'aventure...\n> Bienvenue dans LearnIT...";
+
+      startBtn.addEventListener("click", (e) => {
+        e.preventDefault(); // ne pas pouvoir bouger avec la molette etc
+        overlay.classList.add("active"); // lance active / l'ecran deviens noir
+
+        setTimeout(() => {
+          typeWriter(message, 0); // attendre que l'aniamtion css se termine puis ecrire (aide internet)
+        }, 1000);
+      });
+
+      function typeWriter(text, i) {
+        if (i < text.length) {
+          // si le caractère est un saut de ligne on met une balise <br>
+          if (text.charAt(i) == "\n") {
+            textContainer.innerHTML += "<br>";
+          } else {
+            textContainer.innerHTML += text.charAt(i);
+          }
+          // vitesse d'écriture attendre 100 ms avant d'écrire la prochaine lettre
+          setTimeout(() => {
+            typeWriter(text, i + 1);
+          }, 100);
+        } else {
+          setTimeout(() => {
+            window.location.href = "html/creer_compte.html";
+          }, 1200);
+        }
+      }
+    </script>
+  </body>
+</html>

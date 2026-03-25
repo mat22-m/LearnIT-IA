@@ -1,0 +1,300 @@
+@import url('https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&family=Pixelify+Sans:wght@400..700&family=Press+Start+2P&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    text-decoration: none;
+    list-style: none;
+    font-family: "Mulish";
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden; /* empecher que on puisse bouger le site */
+}
+
+body {
+    height: 100vh;
+    width: 100%;
+    background-image: url(asset/background/fond_principal.png);
+    background-size: cover;
+    background-position: center;
+    cursor: url(asset/cursors/dark/pointer.png), auto;
+}
+
+a {
+    cursor: url(asset/cursors/dark/click.png), pointer;
+}
+
+.navbar {
+    height: 60px;
+    width: 100%;
+    padding: 0 5%; /* marge sur les coté */
+    display: flex;
+    align-items: center; /* aligne verticalement au centre */
+    justify-content: space-between; /* espace le logo, la liste et le bouton */
+    background-color: #010b17e5;
+    box-sizing: border-box; /* evite les beugs de débordement */
+}
+
+.logo {
+    font-family: "Press Start 2P";
+    font-size: 1.5rem;
+    color: #024552;
+    text-shadow:
+    4px 4px 0px #027288, /* relief */
+    6px 6px 0px rgba(0, 0, 0, 0.3); /* profondeur */
+    letter-spacing: 2px; /* espace entre les lettres */
+}
+
+.nav_list a {
+    color: #fff;
+    margin-right: 40px;
+}
+
+.nav_list a:hover {
+    color: #00d4ff; /* changement de couleur si on passe au dessus */
+}
+
+/***************************************************************************************************************************************/
+
+.a_propos {
+    position: relative;
+    display: inline-block;
+}
+
+/* le rectangle du texte */
+.a_propos::after {
+    content: attr(data-tooltip); /* récupère le texte de l'HTML */
+    position: absolute;
+    top: 150%;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+
+    background-color: #010b17;
+    color: #00d4ff;
+    padding: 12px 20px;
+    border: 2px solid #00d4ff;
+    font-family: "Pixelify Sans";
+    font-size: 0.9rem;
+    width: 250px; 
+    text-align: center;
+    line-height: 1.4;
+    z-index: 100; /* mettre la fenetre au premier plan */
+
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* affichage au survol */
+.a_propos:hover::after {
+opacity: 1;
+visibility: visible;
+}
+
+/***************************************************************************************************************************************/
+
+.bouton a {
+    background-color: #00d4ff;
+    color: #010b17;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.bouton a:hover {
+    background-color: #00aeff;
+    animation: fill;
+}
+
+@keyframes fill {
+    50% {
+    transform: translateX(-5%);
+    }
+}
+
+.start {
+    text-align: center;
+    padding: 200px 200px;
+}
+
+.start h1 {
+    font-family: "Press Start 2P";
+    font-size: 3rem;
+    color: #024552;
+    text-shadow:
+    4px 4px 0px #027288, /* relief */
+    6px 6px 0px rgba(0, 0, 0, 0.3); /* profondeur */
+    margin-bottom: 30px;
+    line-height: 1.4; /* espace entre les phrases */
+    letter-spacing: 2px; /* espace entre les lettres */
+
+    display: inline-block; /* pour l'annimation */
+    animation: float 3s ease-in-out infinite;
+}
+
+.start p {
+    font-family: "Pixelify Sans";
+    font-size: 1.3rem;
+    color: #002536;
+    margin-bottom: 40px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.start a {
+    display: inline-block;
+    font-family: "Press Start 2P";
+    font-size: 1.2rem;
+    background-color: #00ccff;
+    color: #024552;
+    padding: 20px 40px;
+    border: 4px solid #13638b;
+    border-radius: 0;
+    box-shadow:
+    0 6px 0 #027288,
+    0 8px 10px rgba(0, 0, 0, 0.4);
+    position: relative;
+    top: 0;
+}
+
+.start a:hover { /* le bouton descend un peu */
+    background-color: #00aeff;
+    top: 4px;
+    box-shadow:
+    0 2px 0 #13638b,
+    0 4px 6px rgba(0, 0, 0, 0.4);
+}
+
+.start a:active { /* Encore plus bas */
+    top: 6px;
+    box-shadow:
+    0 0px 0 #13578b,
+    0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* le titre bouge de haut en bas */
+@keyframes float {
+    0% {
+    transform: translateY(0px);
+    }
+    50% {
+    transform: translateY(-20px); /* le titre monte de 20px */
+    }
+    100% {
+    transform: translateY(0px);
+}
+}
+
+#cinematique {
+    position: fixed;
+    top: 0;
+    left: 0; /* met la cinematique en haut a gauche */
+    width: 100%;
+    height: 100%;
+    background-color: black;
+    opacity: 0; /* permet de ne pas voir l'écran noir */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* defini la profondeur de la cinématique */
+    transition: opacity 1s ease-in-out; /* apparition peit a petit / effet fondu du noir */
+    pointer-events: none; /* permet de cliquer à travers tant qu'il est invisible */
+}
+
+/* quand on active la transition */
+#cinematique.active {
+    opacity: 1; /* deviens visible */
+    pointer-events: all; /* permet de ne plus cliquer derrière */
+}
+
+#cinematique-text {
+    font-family: "Press Start 2P";
+    color: #00ffcc;
+    font-size: 1.2rem;
+    text-align: center;
+    line-height: 1.8; /* espacement entre les lignes */
+}
+
+
+
+
+/* --- IPAD DEBOUT OU ÉCRAN ÉTROIT --- */
+@media (max-width: 1024px) and (orientation: portrait) {
+    .start {
+        display: flex;
+        flex-direction: column;
+        justify-content: center; /* Centre verticalement */
+        align-items: center;     /* Centre horizontalement */
+        height: calc(100vh - 60px); 
+        padding: 0 40px;
+    }
+
+    .start h1 {
+        font-size: 2rem;
+        text-align: center;
+    }
+}
+
+/* --- IPAD COUCHÉ (LANDSCAPE) --- */
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
+    body {
+        background-image: url(asset/background/fond_principal.png); /* On garde l'image */
+        background-size: cover;
+    }
+    .start {
+        padding: 100px 10%; /* On réduit juste un peu les marges */
+    }
+}
+
+@media (max-width: 767px) {
+    /* --- CENTRAGE DU CONTENU --- */
+    .start {
+        display: flex;
+        flex-direction: column; /* Aligne les éléments verticalement */
+        justify-content: center; /* Centre verticalement dans l'espace disponible */
+        align-items: center;     /* Centre horizontalement */
+        text-align: center;
+        
+        height: calc(100vh - 60px); /* Prend toute la hauteur moins la navbar */
+        padding: 0 20px;
+        box-sizing: border-box;
+    }
+
+    .start h1 {
+        font-size: 1.4rem;
+        margin-bottom: 20px;
+        width: 100%; /* S'assure que le titre ne déborde pas */
+    }
+
+    .start p {
+        font-size: 1rem;
+        max-width: 90%; /* Évite que le texte touche les bords de l'écran */
+        margin-bottom: 30px;
+    }
+
+    .start a {
+        font-size: 0.9rem;
+        padding: 15px 30px;
+        width: fit-content; /* Le bouton s'adapte à son texte */
+    }
+
+    /* --- AJUSTEMENTS NAVBAR MOBILE --- */
+    .nav_list {
+        display: none; /* Cache "À propos" */
+    }
+
+    .logo {
+        font-size: 1rem;
+    }
+
+    .bouton a {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+    }
+
+    /* On ajuste aussi le texte de la cinématique */
+    #cinematique-text {
+        font-size: 0.7rem;
+        padding: 0 15px;
+    }
+}

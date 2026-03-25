@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js"></script>
+    <!-- importe pyodide -->
+    <title>Python | LearnIT</title>
+    <link rel="stylesheet" href="/css/cours_css/python.css" />
+    <link rel="stylesheet" href="/css/popup.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo_groupe">
+        <img
+          src="/asset/python-logo.png"
+          alt="Python Logo"
+          class="python_logo_img"
+        />
+        <span class="logo">LearnIT</span>
+      </div>
+
+      <div class="mobile_onglets">
+        <button class="tab_btn active" onclick="showTab('cours', this)">
+          Apprendre
+        </button>
+        <button class="tab_btn" onclick="showTab('code', this)">Code</button>
+        <button class="tab_btn" onclick="showTab('terminal', this)">
+          Console
+        </button>
+      </div>
+
+      <div class="groupe">
+        <div class="progress_groupe">
+          <div class="progress">
+            <div class="progress_bar" style="width: 5%"></div>
+          </div>
+          <span class="progress_percent">0%</span>
+        </div>
+      </div>
+
+      <!-- avatar pixel art : lettre du pseudo, clic direct vers mon_compte -->
+      <a href="/html/mon_compte.html" class="compte" id="lien_compte">?</a>
+    </nav>
+
+    <!-- ======= SIDEBAR CHAPITRES & EXERCICES ======= -->
+    <!-- la sidebar s'ouvre par-dessus le contenu depuis la gauche -->
+    <div
+      class="sidebar_overlay"
+      id="sidebar_overlay"
+      onclick="fermer_sidebar()"
+    ></div>
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar_header">
+        <span class="sidebar_titre">Chapitres</span>
+        <!-- bouton fermer la sidebar -->
+        <button class="sidebar_fermer" onclick="fermer_sidebar()">✕</button>
+      </div>
+
+      <!-- la liste des chapitres et exercices est générée en JS -->
+      <div class="sidebar_contenu" id="sidebar_contenu"></div>
+    </div>
+    <!-- ======= FIN SIDEBAR ======= -->
+
+    <div class="div_principal">
+      <div class="div_left">
+        <!-- Cours directement dans le JS -->
+        <div class="cours"></div>
+      </div>
+
+      <div class="div_right">
+        <div class="interpreteur">
+          <div class="header_script">LearnIT.py</div>
+
+          <div class="editeur_content" id="editeur_content">
+            <div id="monaco_editor" style="width: 100%; height: 100%"></div>
+            <button class="btn_run" onclick="executer_python()">
+              Exécuter
+            </button>
+          </div>
+        </div>
+
+        <div class="terminal">
+          <p style="color: #3776ab; margin-bottom: 5px">>_ Terminal</p>
+          <pre id="console"></pre>
+        </div>
+      </div>
+    </div>
+
+    <footer class="navbar_bas">
+      <!-- groupe gauche : bouton sidebar + titre/exo chapitre actuel -->
+      <div class="groupe_gauche_bas">
+        <!-- bouton sidebar : coin bas gauche, juste avant les infos du chapitre -->
+        <button
+          class="btn_sidebar"
+          id="btn_sidebar"
+          onclick="toggle_sidebar()"
+          title="Voir les chapitres"
+        >
+          ☰
+        </button>
+
+        <div class="infos_bas">
+          <!-- Pour les différents exercices et chapitre | ex= 1 / 5 | modifié dans le JS-->
+          <h3></h3>
+          <p></p>
+        </div>
+      </div>
+
+      <button class="btn_nav submit" onclick="valider_exercice()">
+        Valider la mission
+      </button>
+
+      <div class="group_btn">
+        <button class="btn_nav back" onclick="etape_precedente()">
+          Précédent
+        </button>
+        <button class="btn_nav next" onclick="etape_suivante()" disabled>
+          <!-- grisé -->
+          Suivant
+        </button>
+      </div>
+    </footer>
+
+    <script src="../../javascript/cours_data.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.33.0/min/vs/loader.min.js"></script>
+    <script src="../../javascript/modal.js"></script>
+    <script src="../../javascript/compte.js"></script>
+    <script src="../../javascript/python.js"></script>
+  </body>
+</html>

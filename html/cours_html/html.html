@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- pas de Pyodide : pas besoin d'interpréteur pour le HTML/CSS -->
+    <title>HTML / CSS | LearnIT</title>
+    <link rel="stylesheet" href="/css/cours_css/html.css" />
+    <link rel="stylesheet" href="/css/popup.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo_groupe">
+        <!-- placeholder logo HTML en attendant un vrai asset -->
+        <img
+          src="../../asset/logo_html_css.png"
+          alt="HTML/CSS Logo"
+          class="html_logo_placeholder"
+        />
+        <span class="logo">LearnIT</span>
+      </div>
+
+      <div class="mobile_onglets">
+        <button class="tab_btn active" onclick="showTab('cours', this)">
+          Apprendre
+        </button>
+        <button class="tab_btn" onclick="showTab('code', this)">Code</button>
+        <button class="tab_btn" onclick="showTab('terminal', this)">
+          Aperçu
+        </button>
+      </div>
+
+      <div class="groupe">
+        <div class="progress_groupe">
+          <div class="progress">
+            <div class="progress_bar" style="width: 0%"></div>
+          </div>
+          <span class="progress_percent">0%</span>
+        </div>
+      </div>
+
+      <!-- avatar pixel art : lettre du pseudo, clic direct vers mon_compte -->
+      <a href="/html/mon_compte.html" class="compte" id="lien_compte">?</a>
+    </nav>
+
+    <!-- ======= SIDEBAR CHAPITRES & EXERCICES ======= -->
+    <div
+      class="sidebar_overlay"
+      id="sidebar_overlay"
+      onclick="fermer_sidebar()"
+    ></div>
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar_header">
+        <span class="sidebar_titre">Chapitres</span>
+        <button class="sidebar_fermer" onclick="fermer_sidebar()">✕</button>
+      </div>
+
+      <div class="sidebar_contenu" id="sidebar_contenu"></div>
+    </div>
+    <!-- ======= FIN SIDEBAR ======= -->
+
+    <div class="div_principal" id="div_principal">
+      <!-- COLONNE 1 : Cours -->
+      <div class="div_left" id="col_cours">
+        <div class="cours"></div>
+      </div>
+
+      <!-- Séparateur draggable 1 -->
+      <div class="resizer" id="resizer_1"></div>
+
+      <!-- COLONNE 2 : Éditeur Monaco -->
+      <div class="div_right" id="col_editeur">
+        <div class="interpreteur">
+          <div class="header_script">LearnIT.html</div>
+          <div class="editeur_content" id="editeur_content">
+            <div id="monaco_editor" style="width: 100%; height: 100%"></div>
+            <button class="btn_run" onclick="executer_html()">Aperçu</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Séparateur draggable 2 -->
+      <div class="resizer" id="resizer_2"></div>
+
+      <!-- COLONNE 3 : Aperçu navigateur -->
+      <div class="terminal" id="col_apercu">
+        <!-- Barre de titre du navigateur -->
+        <div class="browser_titlebar">
+          <div class="browser_dots">
+            <span class="dot dot_red"></span>
+            <span class="dot dot_yellow"></span>
+            <span class="dot dot_green"></span>
+          </div>
+          <span class="browser_title">Aperçu</span>
+        </div>
+
+        <!-- Barre d'URL simulée -->
+        <div class="browser_urlbar">
+          <div class="browser_nav_btns">
+            <span class="nav_btn">&#8592;</span>
+            <span class="nav_btn">&#8594;</span>
+            <span class="nav_btn">&#8635;</span>
+          </div>
+          <div class="browser_url">
+            <span class="url_lock">&#128274;</span>
+            <span class="url_text" id="url_text">learnit.html</span>
+          </div>
+        </div>
+
+        <!-- L'iframe -->
+        <iframe id="apercu_iframe" class="apercu_iframe"></iframe>
+      </div>
+    </div>
+
+    <footer class="navbar_bas">
+      <!-- groupe gauche : bouton sidebar + titre/exo chapitre actuel -->
+      <div class="groupe_gauche_bas">
+        <button
+          class="btn_sidebar"
+          id="btn_sidebar"
+          onclick="toggle_sidebar()"
+          title="Voir les chapitres"
+        >
+          ☰
+        </button>
+
+        <div class="infos_bas">
+          <h3></h3>
+          <p></p>
+        </div>
+      </div>
+
+      <button class="btn_nav submit" onclick="valider_exercice()">
+        Valider la mission
+      </button>
+
+      <div class="group_btn">
+        <button class="btn_nav back" onclick="etape_precedente()">
+          Précédent
+        </button>
+        <button class="btn_nav next" onclick="etape_suivante()" disabled>
+          Suivant
+        </button>
+      </div>
+    </footer>
+
+    <script src="../../javascript/html_data.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.33.0/min/vs/loader.min.js"></script>
+    <script src="../../javascript/modal.js"></script>
+    <script src="../../javascript/compte.js"></script>
+    <script src="../../javascript/html.js"></script>
+  </body>
+</html>

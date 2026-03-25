@@ -1,0 +1,374 @@
+@import url('https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&family=Pixelify+Sans:wght@400..700&family=Press+Start+2P&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    text-decoration: none;
+    list-style: none;
+    font-family: "Mulish";
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    overflow-x: hidden;
+}
+
+
+body {
+    background-color: #010b17;
+    color: #fff;
+    cursor: url(../asset/cursors/dark/pointer.png), auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    /* grille de points style terminal — créée en CSS pur, sans image */
+    background-image:
+        radial-gradient(circle, #00d4ff18 1px, transparent 1px);
+    background-size: 40px 40px;
+    /* vignette sur les bords pour que la grille disparaisse en douceur */
+    /* on l'ajoute via un pseudo-élément sur .page_contenu */
+}
+
+a {
+    cursor: url(../asset/cursors/dark/click.png), pointer;
+}
+
+/* ------------------------------------------------------- navbar du haut ------------------------------------------------------ */
+
+.navbar {
+    height: 60px;
+    width: 100%;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #010b17e5;
+    box-sizing: border-box;
+    border-bottom: 2px solid #00d4ff30;
+}
+
+.logo {
+    font-family: "Press Start 2P";
+    font-size: 1.5rem;
+    color: #024552;
+    text-shadow:
+        4px 4px 0px #027288,
+        6px 6px 0px rgba(0, 0, 0, 0.3);
+    letter-spacing: 2px;
+}
+
+/* avatar pixel art compte — même style que dans python.css mais couleur cyan thème */
+.avatar_compte {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    background-color: #00d4ff; /* cyan par défaut écrasé par JS */
+    color: #010b17;
+    font-family: "Press Start 2P";
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-decoration: none;
+    flex-shrink: 0;
+    /* ombre portée pixel art */
+    box-shadow: 4px 0px 0px #027288, 0px 4px 0px #027288, 4px 4px 0px #027288;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    image-rendering: pixelated;
+    cursor: url(../asset/cursors/dark/click.png), pointer;
+}
+
+.avatar_compte:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 0px 0px #027288, 0px 2px 0px #027288, 2px 2px 0px #027288;
+}
+
+.avatar_compte:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+}
+
+/* ------------------------------------------------------- contenu principal ------------------------------------------------------ */
+
+.page_contenu {
+    flex: 1;
+    padding: 50px 5%;
+    overflow-y: auto;
+}
+
+/* titre de la section */
+.titre_section {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.titre_section h1 {
+    font-family: "Press Start 2P";
+    font-size: 2rem;
+    /* dégradé cyan → blanc sur le texte */
+    background: linear-gradient(90deg, #00d4ff, #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 15px;
+    line-height: 1.6;
+    /* légère animation de scan */
+    animation: scan_titre 6s ease-in-out infinite;
+}
+
+@keyframes scan_titre {
+    0%, 100% { background-position: 0% 50%; }
+    50%       { background-position: 100% 50%; }
+}
+
+.titre_section p {
+    font-family: "Pixelify Sans";
+    font-size: 1.2rem;
+    color: #aaa;
+}
+
+/* ligne de scan qui traverse la page au-dessus du titre — effet terminal */
+.titre_section::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 2px;
+    background: #00d4ff;
+    margin: 20px auto 0;
+    box-shadow: 0 0 12px #00d4ff;
+    animation: pulse_ligne 2s ease-in-out infinite;
+}
+
+@keyframes pulse_ligne {
+    0%, 100% { opacity: 1; width: 80px; }
+    50%       { opacity: 0.4; width: 40px; }
+}
+
+/* ------------------------------------------------------- grille des langages ------------------------------------------------------ */
+
+.grille_langages {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 colonnes sur pc */
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* ------------------------------------------------------- carte langage ------------------------------------------------------ */
+
+.html_logo_img {
+    height: 40px;
+    width: auto;
+}
+
+.carte_langage {
+    /* fond semi-opaque pour laisser voir la grille de points dessous */
+    background: linear-gradient(145deg, #020e1fe0, #041529e8);
+    border: 2px solid #00d4ff20;
+    border-radius: 0; /* carré, style pixel art */
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+    /* fine ligne en bas style terminal */
+    border-bottom: 2px solid #00d4ff15;
+}
+
+/* coin pixel art en haut à gauche de chaque carte */
+.carte_langage::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    background: #00d4ff30;
+    transition: background 0.2s ease;
+}
+
+.carte_langage.disponible::before {
+    background: #00d4ff;
+}
+
+/* carte disponible : on peut cliquer */
+.carte_langage.disponible {
+    border-color: #00d4ff;
+    box-shadow: 0 0 15px #00d4ff20;
+}
+
+.carte_langage.disponible:hover {
+    transform: translateY(-4px);
+    background: linear-gradient(145deg, #031628f0, #06213df0);
+    border-color: #00d4ff;
+    box-shadow: 0 0 25px #00d4ff30, inset 0 0 20px #00d4ff08;
+}
+
+.carte_langage.disponible:hover::before {
+    background: #00d4ff;
+    box-shadow: 0 0 8px #00d4ff;
+}
+
+/* carte verrouillée : grisée */
+.carte_langage.bientot {
+    opacity: 0.6;
+    cursor: not-allowed;
+    filter: grayscale(30%);
+}
+
+.carte_langage.bientot:hover {
+    opacity: 0.75; /* légèrement moins grisé au survol */
+}
+
+/* header de la carte avec logo et badge */
+.carte_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* logo du langage */
+.carte_logo {
+    height: 50px;
+    width: auto;
+}
+
+/* placeholder pour les langages sans vrai logo image */
+.carte_logo_placeholder {
+    height: 50px;
+    width: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Press Start 2P";
+    font-size: 0.8rem;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* badges disponible / bientôt */
+.badge {
+    font-family: "Press Start 2P";
+    font-size: 0.45rem;
+    padding: 5px 8px;
+    border-radius: 4px;
+}
+
+.badge_disponible {
+    background: #00d4ff20;
+    color: #00d4ff;
+    border: 1px solid #00d4ff;
+}
+
+.badge_bientot {
+    background: #ffffff10;
+    color: #aaa;
+    border: 1px solid #aaa;
+}
+
+/* nom du langage */
+.carte_nom {
+    font-family: "Press Start 2P";
+    font-size: 1rem;
+    color: #fff;
+    line-height: 1.5;
+}
+
+/* description */
+.carte_desc {
+    font-family: "Mulish", sans-serif;
+    font-size: 0.95rem;
+    color: #aaa;
+    line-height: 1.6;
+    flex: 1; /* prend l'espace restant pour aligner les footers */
+}
+
+/* les petits tags */
+.carte_tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tag {
+    font-family: "Pixelify Sans";
+    font-size: 0.8rem;
+    padding: 3px 10px;
+    background: #00d4ff08;
+    border: 1px solid #00d4ff25;
+    color: #7a9db5; /* bleu-gris pour rester cohérent */
+    border-radius: 0; /* carré pixel */
+}
+
+/* pied de carte avec nombre de chapitres et flèche/cadenas */
+.carte_footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 5px;
+    padding-top: 12px;
+    border-top: 1px solid #ffffff10;
+}
+
+.carte_nb_chapitres {
+    font-family: "Pixelify Sans";
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+/* flèche pour les cartes dispo */
+.carte_fleche {
+    font-size: 1.2rem;
+    color: #00d4ff;
+    transition: transform 0.2s ease;
+}
+
+.carte_langage.disponible:hover .carte_fleche {
+    transform: translateX(5px); /* la flèche avance au survol */
+}
+
+/* cadenas pour les cartes bientôt */
+.cadenas {
+    font-size: 1.2rem;
+    opacity: 0.6;
+}
+
+/* ------------------------------------------------------- Responsive ------------------------------------------------------ */
+
+/* --- IPAD --- */
+@media (max-width: 1024px) {
+    .grille_langages {
+        grid-template-columns: repeat(2, 1fr); /* 2 colonnes sur ipad */
+    }
+
+    .titre_section h1 {
+        font-size: 1.5rem;
+    }
+}
+
+/* --- TÉLÉPHONE --- */
+@media (max-width: 767px) {
+    .page_contenu {
+        padding: 30px 15px;
+    }
+
+    .grille_langages {
+        grid-template-columns: 1fr; /* 1 colonne sur mobile */
+        gap: 15px;
+    }
+
+    .titre_section h1 {
+        font-size: 1rem;
+    }
+
+    .titre_section p {
+        font-size: 1rem;
+    }
+
+    .titre_section {
+        margin-bottom: 30px;
+    }
+}
